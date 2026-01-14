@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Личный кабинет менеджера — Курьеры и задания</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__left">
+        <div class="title">Личный кабинет менеджера бригады курьеров</div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <div class="card__header">
+          <h2>Районы</h2>
+          <p class="muted">Перечень районов задается изначально и может быть дополнен/изменен.</p>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <h3 class="h3">Список районов</h3>
+            <div class="tableWrap">
+              <table class="table" id="districtsTable">
+                <thead>
+                  <tr>
+                    <th>Название</th>
+                    <th class="col-id">ID</th>
+                    <th class="col-actions">Действия</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="h3">Добавить район</h3>
+            <form id="addDistrictForm" class="form">
+              <label>
+                <span class="muted">Название района</span>
+                <input id="districtName" placeholder="Напр.: Центральный" />
+              </label>
+              <button class="btn primary" type="submit">Добавить</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card__header">
+          <h2>Курьеры</h2>
+          <p class="muted">CRUD по курьерам. ID генерируется сервером и не редактируется.</p>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <h3 class="h3">Список курьеров</h3>
+            <div class="tableWrap">
+              <table class="table" id="couriersTable">
+                <thead>
+                  <tr>
+                    <th>ФИО</th>
+                    <th>Район работы</th>
+                    <th>Занято / Вместимость</th>
+                    <th class="col-id">ID</th>
+                    <th class="col-actions">Действия</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="hint">
+              <div class="dot"></div>
+              <div>
+                При назначении/переносе задания проверяются ограничения:
+                <b>район доставки</b> должен совпадать с <b>районом работы курьера</b>,
+                а также должна быть доступна вместимость (<b>N ячеек</b>, индивидуально для курьера).
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="h3">Добавить курьера</h3>
+            <form id="addCourierForm" class="form">
+              <label>
+                <span class="muted">ФИО</span>
+                <input id="courierFullName" placeholder="Фамилия Имя Отчество" />
+              </label>
+              <label>
+                <span class="muted">Район работы</span>
+                <select id="courierDistrict"></select>
+              </label>
+              <label>
+                <span class="muted">Вместимость (N ячеек)</span>
+                <input id="courierCapacity" type="number" min="1" step="1" value="5" />
+              </label>
+              <button class="btn primary" type="submit">Добавить</button>
+            </form>
+
+            <div class="divider"></div>
+
+            <h3 class="h3">Справка</h3>
+            <ul class="muted">
+              <li>Чтобы посмотреть задания курьера — нажми «Задания».</li>
+              <li>Курьера с заданиями удалить нельзя — сначала удали/перенеси задания.</li>
+              <li>Изменить район курьера при несовпадающих заданиях нельзя — сначала перенеси задания.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+
+    </main>
+
+    <!-- Notifications -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Modal (fixed: always closable) -->
+    <div id="modalOverlay" class="overlay hidden" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal__header">
+          <h3 id="modalTitle">Детали</h3>
+          <div class="modal__headerRight">
+            <button id="modalCloseBtn" class="btn">Закрыть</button>
+          </div>
+        </div>
+        <div id="modalBody" class="modal__body"></div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
